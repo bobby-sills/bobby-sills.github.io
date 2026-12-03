@@ -138,5 +138,11 @@
     "alt": "Orange and green tiled temple roofs with gold trim, seen from above like a model",
     "size": "landscape",
     "camera": "fujifilm x20"
+  },
+  {
+    "title": "check-in",
+    "image": "check-in.jpg",
+    "alt": "Airline check-in counters in a dim airport hall under red and green LED signs",
+    "size": "portrait"
   }
 ]
