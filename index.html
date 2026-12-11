@@ -40,6 +40,8 @@
             href="https://apps.apple.com/us/app/read-lao/id6749076081"
             target="_blank"
             rel="noopener"
+            data-for-ios="https://apps.apple.com/us/app/read-lao/id6749076081"
+            data-for-android="https://play.google.com/store/apps/details?id=com.readlao.app"
             tabindex="-1"
             aria-hidden="true"
           >
@@ -173,21 +175,12 @@
           </p>
         </li>
         <li>
-          <a
-            class="project-image"
-            href="https://github.com/bobby-sills/managebac-mcp"
-            target="_blank"
-            rel="noopener"
-            tabindex="-1"
-            aria-hidden="true"
-          >
-            <img
-              src="images/claude-mcps.jpg"
-              alt="The Claude app icon linked to the Garmin, ManageBac and StayFree icons"
-              width="960"
-              height="720"
-            />
-          </a>
+          <img
+            src="images/claude-mcps.jpg"
+            alt="The Claude app icon linked to the Garmin, ManageBac and StayFree icons"
+            width="960"
+            height="720"
+          />
           <h3>claude mcps</h3>
           <p class="project-links">
             <a
@@ -267,6 +260,8 @@
             href="https://addons.mozilla.org/en-US/firefox/addon/texturez/"
             target="_blank"
             rel="noopener"
+            data-for-firefox="https://addons.mozilla.org/en-US/firefox/addon/texturez/"
+            data-for-chromium="https://chromewebstore.google.com/detail/texturez/gjlnpfdahclcpddnjpmlobcjmfaigadj"
             tabindex="-1"
             aria-hidden="true"
           >
@@ -428,6 +423,33 @@
 
           button.hidden = false;
           render();
+        })();
+      </script>
+      <script>
+        // A project image sends people to the store or add-on page for the
+        // device or browser they're on, where build.py wrote one in as a
+        // data-for-* attribute. Anyone else keeps the link it was built with.
+        (() => {
+          const ua = navigator.userAgent;
+          const brands = navigator.userAgentData?.brands ?? [];
+          const platforms = {
+            ios:
+              /iPhone|iPad|iPod/.test(ua) ||
+              (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1),
+            android: /Android/.test(ua),
+            firefox: /Firefox\/|FxiOS/.test(ua),
+            chromium:
+              brands.some((b) => b.brand === "Chromium") || /Chrome\//.test(ua),
+          };
+          for (const link of document.querySelectorAll(".project-image")) {
+            for (const [name, on] of Object.entries(platforms)) {
+              const href = on && link.dataset[`for${name[0].toUpperCase()}${name.slice(1)}`];
+              if (href) {
+                link.href = href;
+                break;
+              }
+            }
+          }
         })();
       </script>
       <h2 id="find-me">where to find me</h2>
