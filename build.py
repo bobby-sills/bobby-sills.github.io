@@ -2,7 +2,9 @@
 """Regenerate the card lists on every page from JSON.
 
 Adding a project: drop its image in images/, add an entry to projects.json,
-run this. Adding a game: drop its screenshot in ti-nspire-games/images/,
+run this. Its image links to its "website" link, else its first; tag links
+with "for" (ios, android, firefox, chromium) to send each visitor to their own
+store, or set "image_link": false when no one link speaks for the project. Adding a game: drop its screenshot in ti-nspire-games/images/,
 add an entry to ti-nspire-games/games.json, run this — it also keeps the game
 count in the prose on both pages in step with the list. Adding a photo: drop it
 in photography/images/ (about 2000px on the long edge is plenty), add an entry
@@ -145,6 +147,35 @@ def anchor(link, indent):
     return f'{pad}<a href="{link["href"]}">{esc(link["text"])}</a>'
 
 
+def image_link(project, width, height):
+    """The card's image, linked to where the project lives: its "website"
+    link if it has one, else its first link. Links tagged "for" a platform
+    are also written onto it as data-for-* attributes, and the homepage's
+    script swaps in the one matching the visitor's device or browser; the
+    first link stays as the fallback without JavaScript. A project whose
+    links are all equal ("image_link": false) gets a plain image.
+
+    The link repeats one already in the card, so it is kept out of the tab
+    order and hidden from screen readers."""
+    linked = project.get("image_link", True)
+    pad = " " * (12 if linked else 10)
+    img = (f'{pad}<img\n{pad}  src="images/{project["image"]}"\n'
+           f'{pad}  alt="{esc(project["alt"])}"\n{pad}  width="{width}"\n'
+           f'{pad}  height="{height}"\n{pad}/>')
+    if not linked:
+        return img
+    links = project["links"]
+    home = next((l for l in links if l["text"] == "website"), links[0])["href"]
+    attrs = [f'href="{home}"']
+    if home.startswith("http"):
+        attrs += ['target="_blank"', 'rel="noopener"']
+    attrs += [f'data-for-{l["for"]}="{l["href"]}"' for l in links if "for" in l]
+    attrs += ['tabindex="-1"', 'aria-hidden="true"']
+    lines = "\n".join(f"            {a}" for a in attrs)
+    return (f'          <a\n            class="project-image"\n{lines}\n          >\n'
+            f"{img}\n          </a>")
+
+
 def project_card(project):
     image = ROOT / "images" / project["image"]
     if not image.exists():
@@ -152,12 +183,7 @@ def project_card(project):
     width, height = image_size(image)
     links = f"\n{' ' * 12}·\n".join(anchor(l, 12) for l in project["links"])
     return f"""        <li>
-          <img
-            src="images/{project["image"]}"
-            alt="{esc(project["alt"])}"
-            width="{width}"
-            height="{height}"
-          />
+{image_link(project, width, height)}
           <h3>{esc(project["name"])}</h3>
           <p class="project-links">
 {links}
