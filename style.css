@@ -282,7 +282,18 @@ h2::after {
 }
 
 /* Every card lists its destinations as links rather than wrapping the whole
-   card in one, so cards with several links look the same as cards with one. */
+   card in one, so cards with several links look the same as cards with one.
+   The image is the one exception: it opens the project itself. */
+.project-image {
+  display: block;
+  border-radius: 4px;
+  transition: opacity 0.15s ease;
+}
+
+.project-image:hover {
+  opacity: 0.85;
+}
+
 .project-links {
   margin: 4px 0 8px;
 }

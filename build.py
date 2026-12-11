@@ -151,13 +151,26 @@ def project_card(project):
         raise SystemExit(f"missing image: {image}")
     width, height = image_size(image)
     links = f"\n{' ' * 12}·\n".join(anchor(l, 12) for l in project["links"])
+    # The image goes where the project lives: its "website" link if it has
+    # one, else its first link. It repeats a link already in the list below,
+    # so it is kept out of the tab order and hidden from screen readers.
+    home = next((l for l in project["links"] if l["text"] == "website"),
+                project["links"][0])["href"]
+    new_tab = '\n            target="_blank"\n            rel="noopener"' if home.startswith("http") else ""
     return f"""        <li>
-          <img
-            src="images/{project["image"]}"
-            alt="{esc(project["alt"])}"
-            width="{width}"
-            height="{height}"
-          />
+          <a
+            class="project-image"
+            href="{home}"{new_tab}
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <img
+              src="images/{project["image"]}"
+              alt="{esc(project["alt"])}"
+              width="{width}"
+              height="{height}"
+            />
+          </a>
           <h3>{esc(project["name"])}</h3>
           <p class="project-links">
 {links}
