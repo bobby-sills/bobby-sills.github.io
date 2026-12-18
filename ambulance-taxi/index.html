@@ -4,175 +4,238 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ambulance Taxi Laos</title>
-    <meta name="description" content="Two apps for Laos: one to call an ambulance in a few taps, one for the crew who answers. Try both in your browser." />
-    <meta name="theme-color" content="#D7262B" />
+    <meta name="description" content="A prototype app for requesting an ambulance in Laos: why it is needed, how it could help patients and hospitals, and what it would take." />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="canonical" href="https://bobbysills.dev/ambulance-taxi/" />
     <meta property="og:title" content="Ambulance Taxi Laos" />
-    <meta property="og:description" content="Call an ambulance the way you’d call a ride. Try the patient and crew apps in your browser." />
+    <meta property="og:description" content="A prototype app for requesting an ambulance in Laos, and how it could help patients, ambulance teams and hospitals." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bobbysills.dev/ambulance-taxi/" />
     <meta property="og:image" content="https://bobbysills.dev/ambulance-taxi/images/share.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="patient/favicon.png" />
-    <link rel="preload" as="font" type="font/ttf" crossorigin href="patient/assets/packages/core/assets/fonts/Manrope-800.ttf" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <p class="notice">
-      This is a prototype and can’t send help. In an emergency in Laos, call
-      <a href="tel:1195">1195</a>.
+      This is a prototype and can’t send help. In an emergency, call
+      <a href="tel:1195">1195</a>, or Vientiane Rescue on
+      <a href="tel:1623">1623</a>.
     </p>
 
+    <header class="bar wrap">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#D7262B" /><path d="M16 8v16M8 16h16" stroke="#fff" stroke-width="4" stroke-linecap="round" /></svg>
+        Ambulance Taxi Laos
+      </a>
+      <nav aria-label="Page">
+        <a class="wide-only" href="#need">The need</a>
+        <a class="wide-only" href="#help">How it could help</a>
+        <a href="#demo">Demo</a>
+      </nav>
+    </header>
+
     <main id="main">
-      <section class="hero">
-        <header class="bar wrap">
-          <a class="brand" href="./">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff" /><path d="M16 8v16M8 16h16" stroke="#D7262B" stroke-width="4" stroke-linecap="round" /></svg>
-            Ambulance Taxi Laos
-          </a>
-          <nav aria-label="Page">
-            <a class="nav-how" href="#how">How it works</a>
-            <a href="#demo">Demo</a>
-          </nav>
-        </header>
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <h1>Call an ambulance the way you’d call a ride.</h1>
+      <section class="hero wrap">
+        <div>
+          <h1>A simpler way to call an ambulance in Laos</h1>
+          <p class="lead">
+            Ambulance Taxi is a prototype phone app. A person who needs help
+            says what happened in a few taps, in Lao or English, and the app
+            shares their location with an ambulance team. While they wait, they
+            can see how far away the ambulance is and follow first-aid steps.
+          </p>
+          <p class="lead">
+            This page explains the problem it is meant to help with, what it
+            could change for patients and hospitals, and what is still missing.
+          </p>
+          <a class="button" href="#demo">Try the demo</a>
+        </div>
+        <img class="shot" src="images/patient-home.webp" width="600" height="1298" alt="The app’s first screen: a map, a Request ambulance button, four types of emergency, and the 1195 emergency line" />
+      </section>
+
+      <section class="need" id="need">
+        <div class="wrap split">
+          <h2>Why it is needed</h2>
+          <div class="prose">
             <p>
-              Ambulance Taxi is two apps for Laos. One lets anyone request an
-              ambulance in a few taps and watch it come. The other gives the
-              crew the call, the route and the patient’s details.
+              Road accidents killed 917 people in Laos in 2025 and injured more
+              than 10,000.<a class="ref" href="#s1" aria-label="Source 1">1</a>
+              
             </p>
-            <a class="button light" href="#demo">Try the demo</a>
-          </div>
-          <div class="hero-phones">
-            <img class="shot" src="images/patient-home.webp" width="600" height="1298" alt="Patient app: a map of nearby ambulances and a large red Request ambulance button" />
-            <img class="shot" src="images/crew-request.webp" width="600" height="1298" alt="Crew app: a new road accident call, 2.4 km away, with an Accept call button" />
+            <p>
+              In Vientiane, ambulances at accident scenes are run by volunteer rescue teams, who work around the clock for free. They do essential work, but several things make it harder:
+            </p>
+            <ul>
+              <li>
+                <strong>There are many numbers to call.</strong> In 2021 there
+                were eight teams, each with its own number. Sometimes several
+                ambulances went to the same accident.<a class="ref" href="#s2" aria-label="Source 2">2</a>
+              </li>
+              <li>
+                <strong>Hospitals get little warning.</strong> Many patients
+                arrive unannounced, so staff can’t prepare and treatment starts
+                later.<a class="ref" href="#s2" aria-label="Source 2">2</a>
+              </li>
+              <li>
+                <strong>Most injured people don’t come by ambulance.</strong>
+                At Mittaphab Hospital, about 30% of road accident patients did
+                in 2018–19.<a class="ref" href="#s3" aria-label="Source 3">3</a>
+              </li>
+            </ul>
+            <p>
+              The 1195 number and its control centre were created to bring the
+              teams together. They opened in October 2023. The project behind
+              them later reported that the centre had been suspended as of May
+              2024, with funding one of the reasons.<a class="ref" href="#s4" aria-label="Source 4">4</a>
+              An app would not replace that work. It could give a shared service
+              like 1195 another way to receive calls, with the location and key
+              details already filled in.
+            </p>
           </div>
         </div>
       </section>
 
-      <section class="story" id="how">
-        <div class="wrap story-head">
-          <h2>One accident, seen from both phones</h2>
-          <p>Two people are hurt on Lane Xang Avenue, near Patuxai. The caller’s phone is on the left and the crew’s is on the right.</p>
-        </div>
-
-        <div class="route wrap">
-          <div class="road" aria-hidden="true">
-            <svg class="van" viewBox="0 0 34 58">
-              <rect x="3" y="2" width="28" height="54" rx="7" fill="#fff" stroke="#15181C" stroke-width="2" />
-              <path d="M7 42h20l-2 7H9z" fill="#15181C" />
-              <rect x="7" y="36" width="10" height="3" fill="#D7262B" /><rect x="17" y="36" width="10" height="3" fill="#1D4ED8" />
-              <path d="M17 12v14M10 19h14" stroke="#D7262B" stroke-width="5" />
-            </svg>
+      <section class="help" id="help">
+        <div class="wrap">
+          <h2>How it could help the person calling</h2>
+          <div class="steps">
+            <article>
+              <img class="shot" loading="lazy" src="images/patient-details.webp" width="600" height="1298" alt="A short form: road accident, two people hurt, awake, not sure if breathing normally, with the location filled in" />
+              <div>
+                <h3>They don’t need to explain where they are</h3>
+                <p>The phone’s location is sent with the request, and the caller can add a landmark. This could help where there is no clear address, or when the caller doesn’t know the area.</p>
+                <p>The questions are short, and “Not sure” is always an option.</p>
+              </div>
+            </article>
+            <article>
+              <img class="shot" loading="lazy" src="images/patient-tracking.webp" width="600" height="1298" alt="A map showing the ambulance on its way, 7 minutes from arriving, with a button to call the crew" />
+              <div>
+                <h3>They know help is coming</h3>
+                <p>The caller sees the ambulance on a map and how many minutes away it is, and can phone the crew. This could help people decide to wait for trained care instead of moving an injured person themselves.</p>
+              </div>
+            </article>
+            <article>
+              <img class="shot" loading="lazy" src="images/patient-firstaid.webp" width="600" height="1298" alt="First-aid steps for heavy bleeding, beginning with pressing firmly on the wound" />
+              <div>
+                <h3>They can help before the crew arrives</h3>
+                <p>Short first-aid steps cover heavy bleeding, burns, an unconscious person and CPR. They are based on the 2020 guidelines of the International Federation of Red Cross and Red Crescent Societies.</p>
+              </div>
+            </article>
           </div>
-          <span class="road-end" aria-hidden="true">H</span>
+        </div>
+      </section>
 
-          <article class="stop">
-            <img class="shot left" loading="lazy" src="images/patient-details.webp" width="600" height="1298" alt="Patient app: Road accident selected, two people hurt, awake, breathing not sure" />
-            <div class="stop-text">
-              <h3>The call</h3>
-              <p>The caller taps what happened and how many people are hurt. “Not sure” is always an answer. GPS fills in the place.</p>
-              <p>The nearest crew’s phone rings with those same answers, and they have seconds to accept or pass it on.</p>
-            </div>
-            <img class="shot right" loading="lazy" src="images/crew-request.webp" width="600" height="1298" alt="Crew app: the same road accident, two people hurt, with a countdown to accept" />
-          </article>
+      <section class="system">
+        <div class="wrap split">
+          <h2>How it could help ambulance teams and hospitals</h2>
+          <div class="prose">
+            <p>
+              The same request goes to the ambulance crew through a second app. They see where to go, what happened and how many people are
+              hurt. If the caller has saved their allergies, blood type and conditions, those are sent with the request.
+            </p>
+            <p>
+              From the scene, the crew can note each patient’s condition and send
+              it to the hospital, so the emergency department has time to get
+              ready.
+            </p>
+            <p>
+              Over time, the records could also show where and when emergencies
+              happen and how long help takes. Traffic injury data in Laos is
+              limited today,<a class="ref" href="#s2" aria-label="Source 2">2</a>
+              and better data would help decide where ambulances and road safety
+              work are needed most.
+            </p>
+          </div>
+        </div>
+      </section>
 
-          <article class="stop">
-            <img class="shot left" loading="lazy" src="images/patient-tracking.webp" width="600" height="1298" alt="Patient app: ambulance on the way, arriving in 7 minutes, with the crew’s name and plate" />
-            <div class="stop-text">
-              <h3>The drive</h3>
-              <p>The caller sees the ambulance move, who is in it, and how many minutes are left. They can phone the crew or add photos.</p>
-              <p>The crew gets turn-by-turn directions and the landmark the caller typed in.</p>
-            </div>
-            <img class="shot right" loading="lazy" src="images/crew-drive.webp" width="600" height="1298" alt="Crew app: turn right onto Setthathirath Road, 5 minutes to the patient" />
-          </article>
-
-          <article class="stop">
-            <img class="shot left" loading="lazy" src="images/patient-firstaid.webp" width="600" height="1298" alt="Patient app: first aid steps for heavy bleeding" />
-            <div class="stop-text">
-              <h3>The roadside</h3>
-              <p>Until help arrives, the caller can open short first-aid steps, based on the Red Cross and Red Crescent’s 2020 guidelines.</p>
-              <p>Once there, the crew marks each patient’s condition and injuries, then picks a hospital by drive time and whether its ER has room.</p>
-            </div>
-            <img class="shot right" loading="lazy" src="images/crew-scene.webp" width="600" height="1298" alt="Crew app: patient 1 marked critical and bleeding, with Mahosot Hospital selected" />
-          </article>
-
-          <article class="stop">
-            <img class="shot left" loading="lazy" src="images/patient-arrived.webp" width="600" height="1298" alt="Patient app: arrived safely, with a choice to pay by bank QR, cash or insurance" />
-            <div class="stop-text">
-              <h3>The hospital</h3>
-              <p>The ER gets the crew’s notes before the ambulance pulls in, so a bay is ready.</p>
-              <p>Payment comes only after arrival, by bank QR, cash or insurance. Fares aren’t set yet, so the demo shows [FARE].</p>
-            </div>
-            <img class="shot right" loading="lazy" src="images/crew-hospital.webp" width="600" height="1298" alt="Crew app: 8 minutes to Mahosot Hospital, ER notified and bay 2 ready" />
-          </article>
+      <section class="limits">
+        <div class="wrap split">
+          <h2>What an app can’t do alone</h2>
+          <div class="prose">
+            <p>
+              Arriving faster is not enough. A study of 701 patients brought to
+              Mittaphab Hospital found no link between a shorter journey and
+              survival after 24 hours, and its authors point to the quality of
+              care as well as the time it takes.<a class="ref" href="#s3" aria-label="Source 3">3</a>
+              The app would only be useful alongside trained crews, equipped
+              ambulances and hospitals with room for patients.
+            </p>
+            <p>
+              It can’t be the only way to call, either. About 64% of people in
+              Laos use the internet,<a class="ref" href="#s5" aria-label="Source 5">5</a>
+              and signal can fail. Calling by phone has to keep working, so the
+              app shows the emergency number on its first screen.
+            </p>
+          </div>
         </div>
       </section>
 
       <section class="demo" id="demo">
-        <div class="wrap">
-          <div class="demo-head">
-            <h2>Try both apps</h2>
-            <p>These are the real apps running in your browser on made-up data. Nothing you tap reaches a hospital, and the two demos run separately.</p>
+        <div class="wrap try">
+          <div class="try-text">
+            <h2>Try the patient app</h2>
+            <p>This is the prototype itself, using made-up data. Nothing you tap contacts an ambulance or a hospital.</p>
+            <ol>
+              <li>Tap “Skip for now”, then “Request ambulance”.</li>
+              <li>Answer what you can and send it.</li>
+              <li>Tap the dark “Demo” button at the top to move to each next stage.</li>
+            </ol>
+            <p>To see it in Lao, tap <span lang="lo">ລາວ</span> on the first screen.</p>
+            <button class="again" type="button" hidden>Start over</button>
+            <p class="also">You can also <a href="crew.html">see the ambulance crew’s app</a>.</p>
           </div>
-          <div class="demos">
-            <article class="try patient">
-              <div class="screen">
-                <img src="images/patient-home.webp" width="600" height="1298" loading="lazy" alt="" />
-                <a class="button" data-demo="patient/" data-title="Patient app demo" href="patient.html">Start the patient app</a>
-              </div>
-              <div class="try-text">
-                <h3>Patient app</h3>
-                <ol>
-                  <li>Tap “Skip for now”, then “Request ambulance”.</li>
-                  <li>Answer what you can and send it.</li>
-                  <li>Use the dark “Demo” button at the top to skip the waiting.</li>
-                </ol>
-                <p>Tap <span lang="lo">ລາວ</span> on the first screen to switch to Lao.</p>
-                <button class="again" type="button" hidden>Start over</button>
-              </div>
-            </article>
-            <article class="try crew">
-              <div class="screen">
-                <img src="images/crew.jpg" width="390" height="844" loading="lazy" alt="" />
-                <a class="button" data-demo="crew/" data-title="Crew app demo" href="crew.html">Start the crew app</a>
-              </div>
-              <div class="try-text">
-                <h3>Crew app</h3>
-                <ol>
-                  <li>Wait a few seconds for a call to ring.</li>
-                  <li>Accept it, then tap “Arrived at scene”.</li>
-                  <li>Set each patient’s condition, pick a hospital and hand over.</li>
-                </ol>
-                <p>The crew app is in English for now.</p>
-                <button class="again" type="button" hidden>Start over</button>
-              </div>
-            </article>
+          <div class="screen">
+            <img src="images/patient-home.webp" width="600" height="1298" loading="lazy" alt="" />
+            <a class="button" id="start" href="patient.html">Start the demo</a>
           </div>
         </div>
       </section>
 
-      <section class="status">
-        <div class="wrap status-grid">
-          <h2>What’s real so far</h2>
-          <div>
-            <h3>Working in the demo</h3>
-            <p>One full emergency in both apps, from the first tap to the hospital handover. The patient app runs in English and Lao.</p>
+      <section class="next">
+        <div class="wrap split">
+          <h2>Where it stands, and what it needs</h2>
+          <div class="prose">
+            <p>
+              The prototype shows a full emergency from the first tap to arrival
+              at the hospital. It is not connected to real ambulances, hospitals
+              or maps. Taking it further depends on people who know emergency
+              care in Laos. The main open questions are:
+            </p>
+            <ul>
+              <li><strong>Who would answer requests?</strong> It needs a rescue team, a hospital or a control centre willing to test it on a small scale.</li>
+              <li><strong>Is the medical content right?</strong> The first-aid steps and the Lao wording need review by clinicians who speak Lao.</li>
+              <li><strong>How would it be paid for?</strong> Volunteer teams are free to patients today. The prototype includes a payment screen after arrival, but no fee has been decided.</li>
+              <li><strong>How would patient information be protected?</strong> Location and medical details need clear rules on who can see them and for how long.</li>
+            </ul>
+            <p>
+              If you work in healthcare or emergency response in Laos, your view
+              on any of these would help.
+              
+            </p>
           </div>
-          <div>
-            <h3>Still to build</h3>
-            <p>Live dispatch, real maps and directions, hospital status, fares and payments. The Lao medical wording also needs checking by a native-speaking clinician.</p>
-          </div>
+        </div>
+      </section>
+
+      <section class="sources">
+        <div class="wrap split">
+          <h2>Sources</h2>
+          <ol>
+            <li id="s1">Lao News Agency (KPL), <a href="https://kpl.gov.la/EN/detail.aspx?id=96728">traffic accident figures for 2025</a>.</li>
+            <li id="s2">SAFER Project, University of Tsukuba, <a href="https://www.hosp.tsukuba.ac.jp/saferlao/en/activity/">emergency medical services in Vientiane</a>.</li>
+            <li id="s3">World Journal of Surgery, 2022, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8885552/">prehospital time and 24-hour mortality in road traffic patients in Laos</a>.</li>
+            <li id="s4">SAFER Project, <a href="https://www.hosp.tsukuba.ac.jp/saferlao/en/activity/establishment-of-command-control-center/">the 1195 Command and Control Centre</a>.</li>
+            <li id="s5">DataReportal, <a href="https://datareportal.com/reports/digital-2025-laos">Digital 2025: Laos</a>.</li>
+          </ol>
         </div>
       </section>
     </main>
 
     <footer>
       <div class="wrap">
-        <p>In an emergency in Laos, call <a href="tel:1195">1195</a>.</p>
+        <p>In an emergency, call <a href="tel:1195">1195</a> or <a href="tel:1623">1623</a>.</p>
         <p>Made by <a href="/">Bobby Sills</a></p>
       </div>
     </footer>
@@ -181,24 +244,23 @@
       // Wide screens run the demo in place. Phones follow the link to a
       // full-screen version, where the app gets the whole display.
       const wide = matchMedia("(min-width: 821px) and (min-height: 521px)");
-      for (const link of document.querySelectorAll("[data-demo]")) {
-        const again = link.closest(".try").querySelector(".again");
-        const start = () => {
-          const frame = document.createElement("iframe");
-          frame.src = link.dataset.demo;
-          frame.title = link.dataset.title;
-          const screen = link.closest(".screen") || again.closest(".try").querySelector(".screen");
-          screen.replaceChildren(frame);
-          again.hidden = false;
-          frame.focus();
-        };
-        link.addEventListener("click", (e) => {
-          if (!wide.matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
-          e.preventDefault();
-          start();
-        });
-        again.addEventListener("click", start);
-      }
+      const link = document.getElementById("start");
+      const screen = document.querySelector(".screen");
+      const again = document.querySelector(".again");
+      const start = () => {
+        const frame = document.createElement("iframe");
+        frame.src = "patient/";
+        frame.title = "Patient app demo";
+        screen.replaceChildren(frame);
+        again.hidden = false;
+        frame.focus();
+      };
+      link.addEventListener("click", (e) => {
+        if (!wide.matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        start();
+      });
+      again.addEventListener("click", start);
     </script>
   </body>
 </html>
