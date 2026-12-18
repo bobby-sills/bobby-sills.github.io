@@ -2,61 +2,203 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Clickable demo of two Flutter apps for calling and running ambulances in Laos: a patient app and a crew app."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ambulance Taxi Laos</title>
+    <meta name="description" content="Two apps for Laos: one to call an ambulance in a few taps, one for the crew who answers. Try both in your browser." />
     <meta name="theme-color" content="#D7262B" />
+    <link rel="canonical" href="https://bobbysills.dev/ambulance-taxi/" />
+    <meta property="og:title" content="Ambulance Taxi Laos" />
+    <meta property="og:description" content="Call an ambulance the way you’d call a ride. Try the patient and crew apps in your browser." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bobbysills.dev/ambulance-taxi/" />
+    <meta property="og:image" content="https://bobbysills.dev/ambulance-taxi/images/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="patient/favicon.png" />
+    <link rel="preload" as="font" type="font/ttf" crossorigin href="patient/assets/packages/core/assets/fonts/Manrope-800.ttf" />
     <link rel="stylesheet" href="style.css" />
-    <title>ambulance taxi laos · demo</title>
   </head>
   <body>
-    <main>
-      <header>
-        <img src="patient/icons/Icon-192.png" alt="" />
-        <div>
-          <h1>ambulance taxi laos</h1>
-          <p>
-            a clickable demo of two apps for calling and running ambulances in
-            laos, like ride-hailing but for emergencies. pick one to try.
-          </p>
+    <a class="skip" href="#main">Skip to content</a>
+    <p class="notice">
+      This is a prototype and can’t send help. In an emergency in Laos, call
+      <a href="tel:1195">1195</a>.
+    </p>
+
+    <main id="main">
+      <section class="hero">
+        <header class="bar wrap">
+          <a class="brand" href="./">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff" /><path d="M16 8v16M8 16h16" stroke="#D7262B" stroke-width="4" stroke-linecap="round" /></svg>
+            Ambulance Taxi Laos
+          </a>
+          <nav aria-label="Page">
+            <a class="nav-how" href="#how">How it works</a>
+            <a href="#demo">Demo</a>
+          </nav>
+        </header>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1>Call an ambulance the way you’d call a ride.</h1>
+            <p>
+              Ambulance Taxi is two apps for Laos. One lets anyone request an
+              ambulance in a few taps and watch it come. The other gives the
+              crew the call, the route and the patient’s details.
+            </p>
+            <a class="button light" href="#demo">Try the demo</a>
+          </div>
+          <div class="hero-phones">
+            <img class="shot" src="images/patient-home.webp" width="600" height="1298" alt="Patient app: a map of nearby ambulances and a large red Request ambulance button" />
+            <img class="shot" src="images/crew-request.webp" width="600" height="1298" alt="Crew app: a new road accident call, 2.4 km away, with an Accept call button" />
+          </div>
         </div>
-      </header>
+      </section>
 
-      <div class="cards">
-        <a class="card patient" href="patient.html">
-          <img src="images/patient.jpg" alt="Patient app home screen with a map and a Request ambulance button" />
-          <div>
-            <h2>patient app</h2>
-            <p>
-              request an ambulance in a few taps, watch it arrive, pay
-              afterwards. english and lao.
-            </p>
-            <span class="open">try the patient app</span>
+      <section class="story" id="how">
+        <div class="wrap story-head">
+          <h2>One accident, seen from both phones</h2>
+          <p>Two people are hurt on Lane Xang Avenue, near Patuxai. The caller’s phone is on the left and the crew’s is on the right.</p>
+        </div>
+
+        <div class="route wrap">
+          <div class="road" aria-hidden="true">
+            <svg class="van" viewBox="0 0 34 58">
+              <rect x="3" y="2" width="28" height="54" rx="7" fill="#fff" stroke="#15181C" stroke-width="2" />
+              <path d="M7 42h20l-2 7H9z" fill="#15181C" />
+              <rect x="7" y="36" width="10" height="3" fill="#D7262B" /><rect x="17" y="36" width="10" height="3" fill="#1D4ED8" />
+              <path d="M17 12v14M10 19h14" stroke="#D7262B" stroke-width="5" />
+            </svg>
           </div>
-        </a>
+          <span class="road-end" aria-hidden="true">H</span>
 
-        <a class="card crew" href="crew.html">
-          <img src="images/crew.jpg" alt="Crew app on-duty screen with vehicle check and shift stats" />
-          <div>
-            <h2>crew app</h2>
-            <p>
-              take the call, drive to the patient, record their condition and
-              hand over at the er.
-            </p>
-            <span class="open">try the crew app</span>
+          <article class="stop">
+            <img class="shot left" loading="lazy" src="images/patient-details.webp" width="600" height="1298" alt="Patient app: Road accident selected, two people hurt, awake, breathing not sure" />
+            <div class="stop-text">
+              <h3>The call</h3>
+              <p>The caller taps what happened and how many people are hurt. “Not sure” is always an answer. GPS fills in the place.</p>
+              <p>The nearest crew’s phone rings with those same answers, and they have seconds to accept or pass it on.</p>
+            </div>
+            <img class="shot right" loading="lazy" src="images/crew-request.webp" width="600" height="1298" alt="Crew app: the same road accident, two people hurt, with a countdown to accept" />
+          </article>
+
+          <article class="stop">
+            <img class="shot left" loading="lazy" src="images/patient-tracking.webp" width="600" height="1298" alt="Patient app: ambulance on the way, arriving in 7 minutes, with the crew’s name and plate" />
+            <div class="stop-text">
+              <h3>The drive</h3>
+              <p>The caller sees the ambulance move, who is in it, and how many minutes are left. They can phone the crew or add photos.</p>
+              <p>The crew gets turn-by-turn directions and the landmark the caller typed in.</p>
+            </div>
+            <img class="shot right" loading="lazy" src="images/crew-drive.webp" width="600" height="1298" alt="Crew app: turn right onto Setthathirath Road, 5 minutes to the patient" />
+          </article>
+
+          <article class="stop">
+            <img class="shot left" loading="lazy" src="images/patient-firstaid.webp" width="600" height="1298" alt="Patient app: first aid steps for heavy bleeding" />
+            <div class="stop-text">
+              <h3>The roadside</h3>
+              <p>Until help arrives, the caller can open short first-aid steps, based on the Red Cross and Red Crescent’s 2020 guidelines.</p>
+              <p>Once there, the crew marks each patient’s condition and injuries, then picks a hospital by drive time and whether its ER has room.</p>
+            </div>
+            <img class="shot right" loading="lazy" src="images/crew-scene.webp" width="600" height="1298" alt="Crew app: patient 1 marked critical and bleeding, with Mahosot Hospital selected" />
+          </article>
+
+          <article class="stop">
+            <img class="shot left" loading="lazy" src="images/patient-arrived.webp" width="600" height="1298" alt="Patient app: arrived safely, with a choice to pay by bank QR, cash or insurance" />
+            <div class="stop-text">
+              <h3>The hospital</h3>
+              <p>The ER gets the crew’s notes before the ambulance pulls in, so a bay is ready.</p>
+              <p>Payment comes only after arrival, by bank QR, cash or insurance. Fares aren’t set yet, so the demo shows [FARE].</p>
+            </div>
+            <img class="shot right" loading="lazy" src="images/crew-hospital.webp" width="600" height="1298" alt="Crew app: 8 minutes to Mahosot Hospital, ER notified and bay 2 ready" />
+          </article>
+        </div>
+      </section>
+
+      <section class="demo" id="demo">
+        <div class="wrap">
+          <div class="demo-head">
+            <h2>Try both apps</h2>
+            <p>These are the real apps running in your browser on made-up data. Nothing you tap reaches a hospital, and the two demos run separately.</p>
           </div>
-        </a>
-      </div>
+          <div class="demos">
+            <article class="try patient">
+              <div class="screen">
+                <img src="images/patient-home.webp" width="600" height="1298" loading="lazy" alt="" />
+                <a class="button" data-demo="patient/" data-title="Patient app demo" href="patient.html">Start the patient app</a>
+              </div>
+              <div class="try-text">
+                <h3>Patient app</h3>
+                <ol>
+                  <li>Tap “Skip for now”, then “Request ambulance”.</li>
+                  <li>Answer what you can and send it.</li>
+                  <li>Use the dark “Demo” button at the top to skip the waiting.</li>
+                </ol>
+                <p>Tap <span lang="lo">ລາວ</span> on the first screen to switch to Lao.</p>
+                <button class="again" type="button" hidden>Start over</button>
+              </div>
+            </article>
+            <article class="try crew">
+              <div class="screen">
+                <img src="images/crew.jpg" width="390" height="844" loading="lazy" alt="" />
+                <a class="button" data-demo="crew/" data-title="Crew app demo" href="crew.html">Start the crew app</a>
+              </div>
+              <div class="try-text">
+                <h3>Crew app</h3>
+                <ol>
+                  <li>Wait a few seconds for a call to ring.</li>
+                  <li>Accept it, then tap “Arrived at scene”.</li>
+                  <li>Set each patient’s condition, pick a hospital and hand over.</li>
+                </ol>
+                <p>The crew app is in English for now.</p>
+                <button class="again" type="button" hidden>Start over</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
-      <footer>
-        this is a prototype built with flutter web. everything runs on sample
-        data, the maps are drawn placeholders, and it can’t call a real
-        ambulance. ·
-        <a href="/">bobbysills.dev</a>
-      </footer>
+      <section class="status">
+        <div class="wrap status-grid">
+          <h2>What’s real so far</h2>
+          <div>
+            <h3>Working in the demo</h3>
+            <p>One full emergency in both apps, from the first tap to the hospital handover. The patient app runs in English and Lao.</p>
+          </div>
+          <div>
+            <h3>Still to build</h3>
+            <p>Live dispatch, real maps and directions, hospital status, fares and payments. The Lao medical wording also needs checking by a native-speaking clinician.</p>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer>
+      <div class="wrap">
+        <p>In an emergency in Laos, call <a href="tel:1195">1195</a>.</p>
+        <p>Made by <a href="/">Bobby Sills</a></p>
+      </div>
+    </footer>
+
+    <script>
+      // Wide screens run the demo in place. Phones follow the link to a
+      // full-screen version, where the app gets the whole display.
+      const wide = matchMedia("(min-width: 821px) and (min-height: 521px)");
+      for (const link of document.querySelectorAll("[data-demo]")) {
+        const again = link.closest(".try").querySelector(".again");
+        const start = () => {
+          const frame = document.createElement("iframe");
+          frame.src = link.dataset.demo;
+          frame.title = link.dataset.title;
+          const screen = link.closest(".screen") || again.closest(".try").querySelector(".screen");
+          screen.replaceChildren(frame);
+          again.hidden = false;
+          frame.focus();
+        };
+        link.addEventListener("click", (e) => {
+          if (!wide.matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          start();
+        });
+        again.addEventListener("click", start);
+      }
+    </script>
   </body>
 </html>
