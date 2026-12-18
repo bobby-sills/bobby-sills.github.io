@@ -37,8 +37,8 @@
     </header>
 
     <main id="main">
-      <section class="hero wrap">
-        <div>
+      <section class="hero">
+        <div class="hero-text">
           <h1>A simpler way to call an ambulance in Laos</h1>
           <p class="lead">
             Ambulance Taxi is a prototype phone app. A person who needs help
@@ -46,106 +46,126 @@
             shares their location with an ambulance team. While they wait, they
             can see how far away the ambulance is and follow first-aid steps.
           </p>
-          <p class="lead">
-            This page explains the problem it is meant to help with, what it
-            could change for patients and hospitals, and what is still missing.
-          </p>
           <a class="button" href="#demo">Try the demo</a>
         </div>
-        <img class="shot" src="images/patient-home.webp" width="600" height="1298" alt="The app’s first screen: a map, a Request ambulance button, four types of emergency, and the 1195 emergency line" />
+        <div class="hero-map">
+          <svg viewBox="0 0 720 660" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+            <defs>
+              <symbol id="van" viewBox="0 0 34 58" overflow="visible">
+                <rect x="3" y="2" width="28" height="54" rx="7" fill="#fff" stroke="#15181C" stroke-width="2" />
+                <path d="M7 42h20l-2 7H9z" fill="#15181C" />
+                <path d="M7 37.500h10" stroke="#D7262B" stroke-width="3" /><path d="M17 37.500h10" stroke="#1D4ED8" stroke-width="3" />
+                <path d="M17 11v14M10 18h14" stroke="#D7262B" stroke-width="5" />
+              </symbol>
+            </defs>
+            <rect width="720" height="660" fill="#ece9e2" />
+            <g transform="rotate(-9 360 330)">
+              <g fill="#d3e0c8"><rect x="10" y="120" width="90" height="160" /><rect x="190" y="-40" width="180" height="80" /><rect x="280" y="440" width="90" height="160" /><rect x="460" y="200" width="180" height="160" /><rect x="100" y="520" width="90" height="80" /></g>
+              <path d="M-200 640C0 600 60 700 260 690S600 760 1000 700V1000H-200Z" fill="#c3d8e6" />
+              <g stroke="#fff" stroke-width="13" fill="none"><path d="M-80 -200V900"/><path d="M10 -200V900"/><path d="M100 -200V900"/><path d="M190 -200V900"/><path d="M280 -200V900"/><path d="M370 -200V900"/><path d="M460 -200V900"/><path d="M550 -200V900"/><path d="M640 -200V900"/><path d="M730 -200V900"/><path d="M820 -200V900"/><path d="M910 -200V900"/><path d="M-200 -120H1000"/><path d="M-200 -40H1000"/><path d="M-200 40H1000"/><path d="M-200 120H1000"/><path d="M-200 200H1000"/><path d="M-200 280H1000"/><path d="M-200 360H1000"/><path d="M-200 440H1000"/><path d="M-200 520H1000"/><path d="M-200 600H1000"/><path d="M-200 680H1000"/><path d="M-200 760H1000"/><path d="M-200 840H1000"/></g>
+              <path id="hero-route" d="M10 20V108Q10 120 22 120H88Q100 120 100 132V268Q100 280 112 280H178Q190 280 190 292V400" fill="none" stroke="#1D4ED8" stroke-width="8" stroke-linecap="round" />
+              <circle cx="190" cy="412" r="34" fill="#1D4ED8" opacity="0.16" /><circle cx="190" cy="412" r="11" fill="#1D4ED8" stroke="#fff" stroke-width="4" />
+              <g id="hero-van"><circle r="36" fill="#D7262B" opacity="0.16" /><use href="#van" x="-15" y="-26" width="30" height="52" /></g>
+            </g>
+          </svg>
+          <img class="shot" src="images/patient-home.webp" width="600" height="1298" alt="The app’s first screen: a map, a Request ambulance button, four types of emergency, and the 1195 emergency line" />
+        </div>
       </section>
 
       <section class="need" id="need">
-        <div class="wrap split">
+        <div class="wrap">
           <h2>Why it is needed</h2>
-          <div class="prose">
-            <p>
-              Road accidents killed 917 people in Laos in 2025 and injured more
-              than 10,000.<a class="ref" href="#s1" aria-label="Source 1">1</a>
-              
-            </p>
-            <p>
-              In Vientiane, ambulances at accident scenes are run by volunteer rescue teams, who work around the clock for free. They do essential work, but several things make it harder:
-            </p>
-            <ul>
-              <li>
-                <strong>There are many numbers to call.</strong> In 2021 there
-                were eight teams, each with its own number. Sometimes several
-                ambulances went to the same accident.<a class="ref" href="#s2" aria-label="Source 2">2</a>
-              </li>
-              <li>
-                <strong>Hospitals get little warning.</strong> Many patients
-                arrive unannounced, so staff can’t prepare and treatment starts
-                later.<a class="ref" href="#s2" aria-label="Source 2">2</a>
-              </li>
-              <li>
-                <strong>Most injured people don’t come by ambulance.</strong>
-                At Mittaphab Hospital, about 30% of road accident patients did
-                in 2018–19.<a class="ref" href="#s3" aria-label="Source 3">3</a>
-              </li>
-            </ul>
-            <p>
-              The 1195 number and its control centre were created to bring the
-              teams together. They opened in October 2023. The project behind
-              them later reported that the centre had been suspended as of May
-              2024, with funding one of the reasons.<a class="ref" href="#s4" aria-label="Source 4">4</a>
-              An app would not replace that work. It could give a shared service
-              like 1195 another way to receive calls, with the location and key
-              details already filled in.
-            </p>
+          <p class="intro">
+            Road accidents killed 917 people in Laos in 2025 and injured more
+            than 10,000.<a class="ref" href="#s1" aria-label="Source 1">1</a>
+            In Vientiane, ambulances at accident scenes are run by volunteer
+            rescue teams, who work around the clock for free. They do essential
+            work, but several things make it harder.
+          </p>
+          <div class="facts">
+            <article>
+              <div class="figure numbers" role="img" aria-label="Rescue team numbers in Vientiane: 1623, 1624, 1625, 1628 and 1630"><span>1623</span><span>1624</span><span>1625</span><span>1628</span><span>1630</span></div>
+              <h3>There are many numbers to call</h3>
+              <p>These are five of the rescue teams’ numbers.<a class="ref" href="#s4" aria-label="Source 4">4</a> In 2021 there were eight teams, each with its own. Sometimes several ambulances went to the same accident.<a class="ref" href="#s2" aria-label="Source 2">2</a></p>
+            </article>
+            <article>
+              <div class="figure people" role="img" aria-label="Three out of ten"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <h3>Most people don’t come by ambulance</h3>
+              <p>About 3 in 10 road accident patients at Mittaphab Hospital did in 2018–19.<a class="ref" href="#s3" aria-label="Source 3">3</a></p>
+            </article>
+            <article>
+              <div class="figure door" aria-hidden="true"><svg viewBox="0 0 150 72"><path d="M4 66h142" stroke="#15181C" stroke-width="4" stroke-linecap="round" /><rect x="66" y="8" width="72" height="56" rx="4" fill="#fff" stroke="#15181C" stroke-width="4" /><path d="M102 17v16M94 25h16" stroke="#D7262B" stroke-width="5" /><path d="M92 64V44h20v20" fill="#15181C" /><path d="M10 44h30M31 34l10 10-10 10" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg><b>?</b></div>
+              <h3>Hospitals get little warning</h3>
+              <p>Many patients arrive unannounced, so staff can’t prepare and treatment starts later.<a class="ref" href="#s2" aria-label="Source 2">2</a></p>
+            </article>
           </div>
+          <p class="intro after">
+            The 1195 number and its control centre were created to bring the
+            teams together. They opened in October 2023. The project behind them
+            later reported that the centre had been suspended as of May 2024,
+            with funding one of the reasons.<a class="ref" href="#s4" aria-label="Source 4">4</a>
+            An app would not replace that work. It could give a shared service
+            like 1195 another way to receive calls, with the location and key
+            details already filled in.
+          </p>
         </div>
       </section>
 
       <section class="help" id="help">
         <div class="wrap">
-          <h2>How it could help the person calling</h2>
-          <div class="steps">
-            <article>
-              <img class="shot" loading="lazy" src="images/patient-details.webp" width="600" height="1298" alt="A short form: road accident, two people hurt, awake, not sure if breathing normally, with the location filled in" />
-              <div>
-                <h3>They don’t need to explain where they are</h3>
-                <p>The phone’s location is sent with the request, and the caller can add a landmark. This could help where there is no clear address, or when the caller doesn’t know the area.</p>
-                <p>The questions are short, and “Not sure” is always an option.</p>
-              </div>
-            </article>
-            <article>
-              <img class="shot" loading="lazy" src="images/patient-tracking.webp" width="600" height="1298" alt="A map showing the ambulance on its way, 7 minutes from arriving, with a button to call the crew" />
-              <div>
-                <h3>They know help is coming</h3>
-                <p>The caller sees the ambulance on a map and how many minutes away it is, and can phone the crew. This could help people decide to wait for trained care instead of moving an injured person themselves.</p>
-              </div>
-            </article>
-            <article>
-              <img class="shot" loading="lazy" src="images/patient-firstaid.webp" width="600" height="1298" alt="First-aid steps for heavy bleeding, beginning with pressing firmly on the wound" />
-              <div>
-                <h3>They can help before the crew arrives</h3>
-                <p>Short first-aid steps cover heavy bleeding, burns, an unconscious person and CPR. They are based on the 2020 guidelines of the International Federation of Red Cross and Red Crescent Societies.</p>
-              </div>
-            </article>
-          </div>
+          <h2>How it could help, from the call to the hospital</h2>
+          <p class="intro">An example: two people are hurt in a road accident on Lane Xang Avenue, and someone nearby opens the app.</p>
+        </div>
+        <div class="journey wrap">
+          <svg class="road" aria-hidden="true">
+            <path class="tar" /><path class="line" /><path class="done" />
+            <g class="van"><circle r="40" fill="#D7262B" opacity="0.16" /><use href="#van" x="-19" y="-32" width="38" height="65" /></g>
+          </svg>
+          <article class="stop">
+            <img class="shot" loading="lazy" src="images/patient-details.webp" width="600" height="1298" alt="A short form: road accident, two people hurt, awake, not sure if breathing normally, with the location filled in" />
+            <div class="stop-text">
+              <h3>The caller doesn’t need to explain where they are</h3>
+              <p>The phone’s location is sent with the request, and the caller can add a landmark. This could help where there is no clear address, or when the caller doesn’t know the area.</p>
+              <p>The questions are short, and “Not sure” is always an option.</p>
+            </div>
+          </article>
+          <article class="stop">
+            <img class="shot" loading="lazy" src="images/patient-tracking.webp" width="600" height="1298" alt="A map showing the ambulance on its way, 7 minutes from arriving, with a button to call the crew" />
+            <div class="stop-text">
+              <h3>They know help is coming</h3>
+              <p>The caller sees the ambulance on a map and how many minutes away it is, and can phone the crew.</p>
+              <p>This could help people decide to wait for trained care instead of moving an injured person themselves.</p>
+            </div>
+          </article>
+          <article class="stop">
+            <img class="shot" loading="lazy" src="images/patient-firstaid.webp" width="600" height="1298" alt="First-aid steps for heavy bleeding, beginning with pressing firmly on the wound" />
+            <div class="stop-text">
+              <h3>They can help before the crew arrives</h3>
+              <p>Short first-aid steps cover heavy bleeding, burns, an unconscious person and CPR. They are based on the 2020 guidelines of the International Federation of Red Cross and Red Crescent Societies.</p>
+            </div>
+          </article>
+          <article class="stop">
+            <img class="shot" loading="lazy" src="images/crew-hospital.webp" width="600" height="1298" alt="The crew’s screen: 8 minutes to Mahosot Hospital, emergency department notified" />
+            <div class="stop-text">
+              <h3>The hospital can get ready</h3>
+              <p>Ambulance crews use a second app that receives the request. If the caller has saved their allergies, blood type and conditions, those are sent too.</p>
+              <p>The crew can note each patient’s condition and send it ahead, so the emergency department has time to prepare.</p>
+            </div>
+          </article>
+          <span class="road-end" aria-hidden="true">H</span>
         </div>
       </section>
 
       <section class="system">
         <div class="wrap split">
-          <h2>How it could help ambulance teams and hospitals</h2>
+          <h2>What the records could show</h2>
           <div class="prose">
             <p>
-              The same request goes to the ambulance crew through a second app. They see where to go, what happened and how many people are
-              hurt. If the caller has saved their allergies, blood type and conditions, those are sent with the request.
-            </p>
-            <p>
-              From the scene, the crew can note each patient’s condition and send
-              it to the hospital, so the emergency department has time to get
-              ready.
-            </p>
-            <p>
-              Over time, the records could also show where and when emergencies
-              happen and how long help takes. Traffic injury data in Laos is
-              limited today,<a class="ref" href="#s2" aria-label="Source 2">2</a>
-              and better data would help decide where ambulances and road safety
-              work are needed most.
+              Over time, requests could show where and when emergencies happen
+              and how long help takes. Traffic injury data in Laos is limited
+              today,<a class="ref" href="#s2" aria-label="Source 2">2</a> and
+              better data would help decide where ambulances and road safety work
+              are needed most.
             </p>
           </div>
         </div>
@@ -261,6 +281,91 @@
         start();
       });
       again.addEventListener("click", start);
+
+      // Both ambulances follow an SVG path. `at` is the distance driven.
+      const still = matchMedia("(prefers-reduced-motion: reduce)");
+      const drive = (van, path, at) => {
+        const p = path.getPointAtLength(at);
+        const a = path.getPointAtLength(Math.max(0, at - 6));
+        const b = path.getPointAtLength(at + 6);
+        const turn = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI - 90;
+        van.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${turn})`);
+      };
+
+      // Opening map: one drive to the caller, with the route shrinking ahead.
+      {
+        const van = document.getElementById("hero-van");
+        const route = document.getElementById("hero-route");
+        const full = route.getTotalLength();
+        const end = full - 34;
+        const show = (at) => {
+          drive(van, route, at);
+          route.style.strokeDasharray = `${full - at} ${full}`;
+          route.style.strokeDashoffset = -at;
+        };
+        if (still.matches) show(end * 0.45);
+        else {
+          let from;
+          const step = (now) => {
+            from ??= now;
+            const t = Math.min(1, Math.max(0, now - from - 500) / 9000);
+            show(end * (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2));
+            if (t < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+      }
+
+      // Main road: bends past each stop, and the ambulance follows the scroll.
+      {
+        const journey = document.querySelector(".journey");
+        const road = journey.querySelector(".road");
+        const [tar, line, done] = road.querySelectorAll("path");
+        const van = road.querySelector(".van");
+        const stops = [...journey.querySelectorAll(".stop")];
+        let length = 0;
+        let bottom = 0;
+        const draw = () => {
+          const narrow = getComputedStyle(journey).getPropertyValue("--narrow").trim() === "1";
+          const mid = narrow ? 14 : journey.clientWidth / 2;
+          const sway = narrow ? 7 : 62;
+          bottom = journey.clientHeight - (narrow ? 50 : 74);
+          // Lean away from the phone, towards the side the text is on.
+          const points = [[mid, 0]];
+          stops.forEach((el, i) => points.push([mid + (i % 2 ? -sway : sway), el.offsetTop + el.offsetHeight / 2]));
+          points.push([mid, bottom]);
+          let d = `M${points[0]}`;
+          for (let i = 1; i < points.length; i++) {
+            const [x0, y0] = points[i - 1];
+            const [x1, y1] = points[i];
+            const half = (y0 + y1) / 2;
+            d += `C${x0} ${half} ${x1} ${half} ${x1} ${y1}`;
+          }
+          for (const path of [tar, line, done]) path.setAttribute("d", d);
+          length = line.getTotalLength();
+          move();
+        };
+        const move = () => {
+          const y = Math.min(bottom - 30, Math.max(34, innerHeight * 0.55 - journey.getBoundingClientRect().top));
+          // The road only ever runs downwards, so search for the length at y.
+          let low = 0;
+          let high = length;
+          for (let i = 0; i < 14; i++) {
+            const at = (low + high) / 2;
+            if (line.getPointAtLength(at).y < y) low = at;
+            else high = at;
+          }
+          drive(van, line, low);
+          done.style.strokeDasharray = `${low} ${length}`;
+        };
+        let waiting = false;
+        addEventListener("scroll", () => {
+          if (waiting) return;
+          waiting = true;
+          requestAnimationFrame(() => { waiting = false; move(); });
+        }, { passive: true });
+        new ResizeObserver(draw).observe(journey);
+      }
     </script>
   </body>
 </html>
