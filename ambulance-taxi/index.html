@@ -63,6 +63,10 @@
               <g fill="#d3e0c8"><rect x="10" y="120" width="90" height="160" /><rect x="190" y="-40" width="180" height="80" /><rect x="280" y="440" width="90" height="160" /><rect x="460" y="200" width="180" height="160" /><rect x="100" y="520" width="90" height="80" /></g>
               <path d="M-200 640C0 600 60 700 260 690S600 760 1000 700V1000H-200Z" fill="#c3d8e6" />
               <g stroke="#fff" stroke-width="13" fill="none"><path d="M-80 -200V900"/><path d="M10 -200V900"/><path d="M100 -200V900"/><path d="M190 -200V900"/><path d="M280 -200V900"/><path d="M370 -200V900"/><path d="M460 -200V900"/><path d="M550 -200V900"/><path d="M640 -200V900"/><path d="M730 -200V900"/><path d="M820 -200V900"/><path d="M910 -200V900"/><path d="M-200 -120H1000"/><path d="M-200 -40H1000"/><path d="M-200 40H1000"/><path d="M-200 120H1000"/><path d="M-200 200H1000"/><path d="M-200 280H1000"/><path d="M-200 360H1000"/><path d="M-200 440H1000"/><path d="M-200 520H1000"/><path d="M-200 600H1000"/><path d="M-200 680H1000"/><path d="M-200 760H1000"/><path d="M-200 840H1000"/></g>
+            </g>
+          </svg>
+          <svg class="hero-drive" viewBox="0 0 720 660" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+            <g transform="rotate(-9 360 330)">
               <path id="hero-route" d="M10 20V108Q10 120 22 120H88Q100 120 100 132V268Q100 280 112 280H178Q190 280 190 292V400" fill="none" stroke="#1D4ED8" stroke-width="8" stroke-linecap="round" />
               <circle cx="190" cy="412" r="34" fill="#1D4ED8" opacity="0.16" /><circle cx="190" cy="412" r="11" fill="#1D4ED8" stroke="#fff" stroke-width="4" />
               <g id="hero-van"><circle r="36" fill="#D7262B" opacity="0.16" /><use href="#van" x="-15" y="-26" width="30" height="52" /></g>
@@ -118,9 +122,9 @@
         </div>
         <div class="journey wrap">
           <svg class="road" aria-hidden="true">
-            <path class="tar" /><path class="line" /><path class="done" />
-            <g class="van"><circle r="40" fill="#D7262B" opacity="0.16" /><use href="#van" x="-19" y="-32" width="38" height="65" /></g>
+            <path class="tar" /><path class="line" />
           </svg>
+          <div class="lane" aria-hidden="true"><div class="van"><div class="steer"><svg viewBox="0 0 34 58"><use href="#van" width="34" height="58" /></svg></div></div></div>
           <article class="stop">
             <img class="shot" loading="lazy" src="images/patient-details.webp" width="600" height="1298" alt="A short form: road accident, two people hurt, awake, not sure if breathing normally, with the location filled in" />
             <div class="stop-text">
@@ -282,14 +286,12 @@
       });
       again.addEventListener("click", start);
 
-      // Both ambulances follow an SVG path. `at` is the distance driven.
       const still = matchMedia("(prefers-reduced-motion: reduce)");
-      const drive = (van, path, at) => {
-        const p = path.getPointAtLength(at);
+      // Which way a path points at a given length, for an ambulance drawn facing down.
+      const heading = (path, at) => {
         const a = path.getPointAtLength(Math.max(0, at - 6));
         const b = path.getPointAtLength(at + 6);
-        const turn = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI - 90;
-        van.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${turn})`);
+        return (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI - 90;
       };
 
       // Opening map: one drive to the caller, with the route shrinking ahead.
@@ -299,7 +301,8 @@
         const full = route.getTotalLength();
         const end = full - 34;
         const show = (at) => {
-          drive(van, route, at);
+          const p = route.getPointAtLength(at);
+          van.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${heading(route, at)})`);
           route.style.strokeDasharray = `${full - at} ${full}`;
           route.style.strokeDashoffset = -at;
         };
@@ -308,7 +311,9 @@
           let from;
           const step = (now) => {
             from ??= now;
-            const t = Math.min(1, Math.max(0, now - from - 500) / 9000);
+            // Finish at once when scrolled away, so the phone isn't kept busy.
+            const away = van.ownerSVGElement.getBoundingClientRect().bottom < 0;
+            const t = away ? 1 : Math.min(1, Math.max(0, now - from - 500) / 9000);
             show(end * (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2));
             if (t < 1) requestAnimationFrame(step);
           };
@@ -316,20 +321,34 @@
         }
       }
 
-      // Main road: bends past each stop, and the ambulance follows the scroll.
+      // Main road. The ambulance is `position: sticky`, so the browser's own
+      // scrolling holds it in place. Steering (sideways and turning) is a CSS
+      // animation tied to the scroll, which also runs off the main thread.
+      // Moving it from a scroll event instead makes it jitter on phones.
       {
         const journey = document.querySelector(".journey");
-        const road = journey.querySelector(".road");
-        const [tar, line, done] = road.querySelectorAll("path");
-        const van = road.querySelector(".van");
+        const [tar, line] = journey.querySelectorAll(".road path");
+        const lane = journey.querySelector(".lane");
+        const van = journey.querySelector(".van");
+        const steer = journey.querySelector(".steer");
         const stops = [...journey.querySelectorAll(".stop")];
-        let length = 0;
-        let bottom = 0;
+        const native = CSS.supports("animation-timeline: view()");
+        const sheet = document.head.appendChild(document.createElement("style"));
+        const STEPS = 60;
+        let frames = [];
+
+        const follow = () => {
+          const t = (van.offsetTop / (lane.offsetHeight - van.offsetHeight)) * STEPS;
+          const i = Math.max(0, Math.min(STEPS - 1, Math.floor(t)));
+          const mix = (k) => frames[i][k] + (frames[i + 1][k] - frames[i][k]) * (t - i);
+          steer.style.transform = `translateX(${mix(0)}px) rotate(${mix(1)}deg)`;
+        };
+
         const draw = () => {
           const narrow = getComputedStyle(journey).getPropertyValue("--narrow").trim() === "1";
           const mid = narrow ? 14 : journey.clientWidth / 2;
           const sway = narrow ? 7 : 62;
-          bottom = journey.clientHeight - (narrow ? 50 : 74);
+          const bottom = journey.clientHeight - (narrow ? 50 : 74);
           // Lean away from the phone, towards the side the text is on.
           const points = [[mid, 0]];
           stops.forEach((el, i) => points.push([mid + (i % 2 ? -sway : sway), el.offsetTop + el.offsetHeight / 2]));
@@ -341,30 +360,34 @@
             const half = (y0 + y1) / 2;
             d += `C${x0} ${half} ${x1} ${half} ${x1} ${y1}`;
           }
-          for (const path of [tar, line, done]) path.setAttribute("d", d);
-          length = line.getTotalLength();
-          move();
-        };
-        const move = () => {
-          const y = Math.min(bottom - 30, Math.max(34, innerHeight * 0.55 - journey.getBoundingClientRect().top));
-          // The road only ever runs downwards, so search for the length at y.
-          let low = 0;
-          let high = length;
-          for (let i = 0; i < 14; i++) {
-            const at = (low + high) / 2;
-            if (line.getPointAtLength(at).y < y) low = at;
-            else high = at;
+          tar.setAttribute("d", d);
+          line.setAttribute("d", d);
+          lane.style.left = `${mid}px`;
+          lane.style.height = `${bottom}px`;
+
+          const length = line.getTotalLength();
+          const tall = van.offsetHeight;
+          frames = [];
+          for (let i = 0; i <= STEPS; i++) {
+            const y = tall / 2 + ((bottom - tall) * i) / STEPS;
+            // The road only ever runs downwards, so search for the length at y.
+            let low = 0;
+            let high = length;
+            for (let n = 0; n < 16; n++) {
+              const at = (low + high) / 2;
+              if (line.getPointAtLength(at).y < y) low = at;
+              else high = at;
+            }
+            frames.push([line.getPointAtLength(low).x - mid, heading(line, low)]);
           }
-          drive(van, line, low);
-          done.style.strokeDasharray = `${low} ${length}`;
+          if (native) {
+            sheet.textContent = `@keyframes steer{${frames
+              .map(([x, turn], i) => `${(i * 100) / STEPS}%{transform:translateX(${x.toFixed(2)}px) rotate(${turn.toFixed(2)}deg)}`)
+              .join("")}}`;
+          } else follow();
         };
-        let waiting = false;
-        addEventListener("scroll", () => {
-          if (waiting) return;
-          waiting = true;
-          requestAnimationFrame(() => { waiting = false; move(); });
-        }, { passive: true });
         new ResizeObserver(draw).observe(journey);
+        if (!native) addEventListener("scroll", () => requestAnimationFrame(follow), { passive: true });
       }
     </script>
   </body>
