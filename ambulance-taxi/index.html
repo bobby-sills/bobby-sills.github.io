@@ -18,12 +18,6 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <p class="notice">
-      This is a prototype and can’t send help. In an emergency, call
-      <a href="tel:1195">1195</a>, or Vientiane Rescue on
-      <a href="tel:1623">1623</a>.
-    </p>
-
     <header class="bar wrap">
       <a class="brand" href="./">
         <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#D7262B" /><path d="M16 8v16M8 16h16" stroke="#fff" stroke-width="4" stroke-linecap="round" /></svg>
@@ -32,7 +26,7 @@
       <nav aria-label="Page">
         <a class="wide-only" href="#help">How it could help</a>
         <a class="wide-only" href="#need">The need</a>
-        <a href="#demo">Demo</a>
+        <a href="#demo">Try the apps</a>
       </nav>
     </header>
 
@@ -46,7 +40,10 @@
             shares their location with an ambulance team. While they wait, they
             can see how far away the ambulance is and follow first-aid steps.
           </p>
-          <a class="button" href="#demo">Try the demo</a>
+          <div class="choices">
+            <a class="button" data-app="patient" href="patient.html">Try the patient app</a>
+            <a class="button crew" data-app="crew" href="crew.html">Try the crew app</a>
+          </div>
         </div>
         <div class="hero-map">
           <svg viewBox="0 0 720 660" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
@@ -198,22 +195,48 @@
       </section>
 
       <section class="demo" id="demo">
-        <div class="wrap try">
-          <div class="try-text">
-            <h2>Try the patient app</h2>
-            <p>This is the prototype itself, using made-up data. Nothing you tap contacts an ambulance or a hospital.</p>
-            <ol>
-              <li>Tap “Skip for now”, then “Request ambulance”.</li>
-              <li>Answer what you can and send it.</li>
-              <li>Tap the dark “Demo” button at the top to move to each next stage.</li>
-            </ol>
-            <p>To see it in Lao, tap <span lang="lo">ລາວ</span> on the first screen.</p>
-            <button class="again" type="button" hidden>Start over</button>
-            <p class="also">You can also <a href="crew.html">see the ambulance crew’s app</a>.</p>
-          </div>
-          <div class="screen">
-            <img src="images/patient-home.webp" width="600" height="1298" loading="lazy" alt="" />
-            <a class="button" id="start" href="patient.html">Start the demo</a>
+        <div class="wrap">
+          <h2>Try both apps</h2>
+          <p class="intro">There are two apps: one for the person who needs help, and one for the ambulance crew. Both run here on made-up data, and nothing you tap contacts an ambulance or a hospital.</p>
+          <div class="demos">
+            <article class="try" id="patient-demo">
+              <div class="try-head">
+                <h3>Patient app</h3>
+                <p>For anyone who needs an ambulance.</p>
+              </div>
+              <div class="screen">
+                <img src="images/patient-home.webp" width="600" height="1298" loading="lazy" alt="" />
+                <a class="button" data-app="patient" href="patient.html">Start the patient app</a>
+              </div>
+              <div class="try-text">
+                <button class="again" type="button" hidden>Start over</button>
+                <ol>
+                  <li>Tap “Skip for now”, then “Request ambulance”.</li>
+                  <li>Answer what you can and send it.</li>
+                  <li>Tap the dark “Demo” button at the top to move to each next stage.</li>
+                </ol>
+                <p>To see it in Lao, tap <span lang="lo">ລາວ</span> on the first screen.</p>
+              </div>
+            </article>
+            <article class="try" id="crew-demo">
+              <div class="try-head">
+                <h3>Crew app</h3>
+                <p>For the ambulance team that answers the request.</p>
+              </div>
+              <div class="screen">
+                <img src="images/crew-request.webp" width="600" height="1298" loading="lazy" alt="" />
+                <a class="button crew" data-app="crew" href="crew.html">Start the crew app</a>
+              </div>
+              <div class="try-text">
+                <button class="again" type="button" hidden>Start over</button>
+                <ol>
+                  <li>Wait a few seconds for a call to come in, then accept it.</li>
+                  <li>Tap “Arrived at scene” when you reach the patients.</li>
+                  <li>Set each patient’s condition, choose a hospital and hand over.</li>
+                </ol>
+                <p>The crew app is in English only for now.</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -268,23 +291,26 @@
       // Wide screens run the demo in place. Phones follow the link to a
       // full-screen version, where the app gets the whole display.
       const wide = matchMedia("(min-width: 821px) and (min-height: 521px)");
-      const link = document.getElementById("start");
-      const screen = document.querySelector(".screen");
-      const again = document.querySelector(".again");
-      const start = () => {
+      const start = (app) => {
+        const card = document.getElementById(`${app}-demo`);
         const frame = document.createElement("iframe");
-        frame.src = "patient/";
-        frame.title = "Patient app demo";
-        screen.replaceChildren(frame);
-        again.hidden = false;
-        frame.focus();
+        frame.src = `${app}/`;
+        frame.title = `${app === "crew" ? "Crew" : "Patient"} app demo`;
+        card.querySelector(".screen").replaceChildren(frame);
+        card.querySelector(".again").hidden = false;
+        card.scrollIntoView({ block: "start" });
+        frame.focus({ preventScroll: true });
       };
-      link.addEventListener("click", (e) => {
-        if (!wide.matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault();
-        start();
-      });
-      again.addEventListener("click", start);
+      for (const link of document.querySelectorAll("[data-app]")) {
+        link.addEventListener("click", (e) => {
+          if (!wide.matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          start(link.dataset.app);
+        });
+      }
+      for (const again of document.querySelectorAll(".again")) {
+        again.addEventListener("click", () => start(again.closest(".try").id.replace("-demo", "")));
+      }
 
       const still = matchMedia("(prefers-reduced-motion: reduce)");
       // Which way a path points at a given length, for an ambulance drawn facing down.

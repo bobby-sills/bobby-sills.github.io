@@ -12,7 +12,6 @@
   --red: #d7262b;
   --blue: #1d4ed8;
   --park: #e6eedf;
-  --amber: #ffb547;
   --line: #d5dad0;
 }
 
@@ -39,9 +38,6 @@ img { display: block; height: auto; }
 .skip { position: absolute; left: -999px; z-index: 5; padding: 12px 16px; background: #fff; }
 .skip:focus { left: 8px; top: 8px; }
 
-.notice { padding: 9px 20px; background: var(--amber); color: #1e1503; font-size: 15px; line-height: 1.45; text-align: center; }
-.notice a { color: inherit; font-weight: 800; }
-
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 700; text-decoration: none; }
 .brand svg { width: 32px; height: 32px; flex: none; }
@@ -56,6 +52,9 @@ img { display: block; height: auto; }
   font-weight: 700; text-decoration: none;
 }
 .button:hover { background: #b91c21; }
+/* The crew app's own green, so the two are easy to tell apart */
+.button.crew { background: #157a47; }
+.button.crew:hover { background: #0f6038; }
 
 .shot { width: 100%; border: 5px solid var(--ink); border-radius: 32px; background: var(--ink); }
 
@@ -63,7 +62,7 @@ img { display: block; height: auto; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .hero-text { justify-self: end; align-self: center; width: min(550px, 100% - 20px); padding: 56px 48px 72px 0; }
 .lead { margin-top: 22px; font-size: 19px; }
-.hero .button { margin-top: 32px; }
+.choices { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .hero-map { position: relative; min-height: 660px; overflow: hidden; background: #ece9e2; }
 .hero-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-drive { will-change: transform; }
@@ -129,15 +128,20 @@ img { display: block; height: auto; }
 .system, .limits { border-top: 1px solid var(--line); }
 
 .demo { padding-block: 88px; background: #dfeaf3; }
-.try { display: grid; grid-template-columns: minmax(0, 1fr) 324px; gap: 96px; align-items: center; }
-.try-text { max-width: 32em; }
-.try-text p, .try-text ol { margin-top: 18px; }
-.try-text ol { padding-left: 1.3em; }
+.demos { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 48px; }
+.try { display: flex; flex-direction: column; align-items: center; padding: 36px 32px; border-radius: 28px; background: #fff; scroll-margin-top: 16px; }
+.try-head { text-align: center; }
+.try-head h3 { font-size: 28px; }
+.try-head p { margin-top: 6px; }
+.try .screen { margin-top: 26px; }
+.try-text { display: flex; flex-direction: column; width: 100%; max-width: 25em; }
+.try-text ol { margin-top: 26px; padding-left: 1.3em; }
 .try-text li + li { margin-top: 8px; }
-.also { padding-top: 18px; border-top: 1px solid #bccddb; }
+.try-text p { margin-top: 18px; }
+.try-text .again { align-self: center; }
 /* The app always lays out at 390 × 844 and is scaled to fit the frame. */
 .screen { position: relative; width: 324px; height: 687px; overflow: hidden; border: 6px solid var(--ink); border-radius: 40px; background: #fff; }
-.screen img { width: 100%; height: 100%; object-fit: cover; opacity: 0.32; }
+.screen img { width: 100%; height: 100%; object-fit: cover; opacity: 0.4; }
 .screen .button { position: absolute; inset: 50% 22px auto; transform: translateY(-50%); }
 .screen iframe { width: 390px; height: 844px; border: 0; transform: scale(0.8); transform-origin: 0 0; }
 .again { min-height: 48px; margin-top: 20px; padding: 8px 20px; border: 2px solid var(--ink); border-radius: 14px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
@@ -187,7 +191,9 @@ footer :focus-visible { outline-color: #fff; }
   .stop:nth-of-type(even) .stop-text { justify-self: start; }
   .stop-text h3 { font-size: 24px; }
 
-  .try { grid-template-columns: 1fr; gap: 36px; }
+  .demos { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; }
+  .try { padding: 28px 20px; }
+  .choices .button { flex: 1 1 200px; }
   /* A short preview; the app itself opens full screen. */
   .screen { width: 100%; max-width: 440px; height: 260px; border-width: 4px; border-radius: 28px; }
   .screen img { height: auto; }
