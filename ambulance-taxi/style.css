@@ -103,18 +103,12 @@ img { display: block; height: auto; }
 .road .line { stroke: var(--blue); stroke-width: 7px; }
 /* The ambulance sticks at a fixed height while the road scrolls under it.
    svh, not vh or dvh: it stays put when a phone's address bar slides away. */
-.lane { --tall: 65px; --hold: 48vh; position: absolute; z-index: 0; top: 0; left: 50%; width: 0; pointer-events: none; view-timeline: --lane block; }
+.lane { --tall: 65px; --hold: 48vh; position: absolute; z-index: 0; top: 0; left: 50%; width: 0; pointer-events: none; }
 @supports (height: 1svh) { .lane { --hold: 48svh; } }
 .van { position: sticky; top: var(--hold); width: 0; height: var(--tall); will-change: transform; }
 .steer { position: relative; width: 80px; height: var(--tall); margin-left: -40px; will-change: transform; }
 .steer::before { content: ""; position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px; border-radius: 50%; background: rgb(215 38 43 / 0.16); }
 .steer svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
-@supports (animation-timeline: view()) {
-  /* Shrink the timeline's window to the ambulance itself, so 0% and 100% are
-     the two ends of its drive. */
-  .lane { view-timeline-inset: var(--hold) calc(100% - var(--hold) - var(--tall)); }
-  .steer { animation: steer linear both; animation-timeline: --lane; animation-range: contain; }
-}
 .road-end { position: absolute; left: 50%; bottom: 48px; width: 56px; height: 56px; margin-left: -28px; border: 4px solid #fff; border-radius: 15px; background: var(--red); color: #fff; font-weight: 800; font-size: 25px; line-height: 47px; text-align: center; }
 .stop { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 260px; align-items: center; padding-block: 56px; }
 .stop .shot { width: 262px; justify-self: end; }
@@ -140,10 +134,10 @@ img { display: block; height: auto; }
 .try-text p { margin-top: 18px; }
 .try-text .again { align-self: center; }
 /* The app always lays out at 390 × 844 and is scaled to fit the frame. */
-.screen { position: relative; width: 324px; height: 687px; overflow: hidden; border: 6px solid var(--ink); border-radius: 40px; background: #fff; }
+.screen { position: relative; width: calc(390px * var(--phone, 0.8) + 12px); height: calc(844px * var(--phone, 0.8) + 12px); overflow: hidden; border: 6px solid var(--ink); border-radius: 40px; background: #fff; }
 .screen img { width: 100%; height: 100%; object-fit: cover; opacity: 0.4; }
-.screen .button { position: absolute; inset: 50% 22px auto; transform: translateY(-50%); }
-.screen iframe { width: 390px; height: 844px; border: 0; transform: scale(0.8); transform-origin: 0 0; }
+.screen .button { position: absolute; inset: 50% 14px auto; transform: translateY(-50%); padding-inline: 8px; white-space: nowrap; }
+.screen iframe { width: 390px; height: 844px; border: 0; transform: scale(var(--phone, 0.8)); transform-origin: 0 0; }
 .again { min-height: 48px; margin-top: 20px; padding: 8px 20px; border: 2px solid var(--ink); border-radius: 14px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
 .again:hover { background: var(--ink); color: #fff; }
 

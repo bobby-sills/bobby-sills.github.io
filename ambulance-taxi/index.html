@@ -213,7 +213,7 @@
                 <ol>
                   <li>Tap “Skip for now”, then “Request ambulance”.</li>
                   <li>Answer what you can and send it.</li>
-                  <li>Tap the dark “Demo” button at the top to move to each next stage.</li>
+                  <li>Watch the ambulance come. The rest of the trip plays by itself, and waits for you if you open the first-aid steps.</li>
                 </ol>
                 <p>To see it in Lao, tap <span lang="lo">ລາວ</span> on the first screen.</p>
               </div>
@@ -234,7 +234,7 @@
                   <li>Tap “Arrived at scene” when you reach the patients.</li>
                   <li>Set each patient’s condition, choose a hospital and hand over.</li>
                 </ol>
-                <p>The crew app is in English only for now.</p>
+                <p>To see it in Lao, tap <span lang="lo">ລາວ</span> on the first screen.</p>
               </div>
             </article>
           </div>
@@ -259,7 +259,8 @@
             </ul>
             <p>
               If you work in healthcare or emergency response in Laos, your view
-              on any of these would help.
+              on any of these would help. You can write to
+              <a href="mailto:bobbysills@bobbysills.dev">bobbysills@bobbysills.dev</a>.
               
             </p>
           </div>
@@ -291,6 +292,14 @@
       // Wide screens run the demo in place. Phones follow the link to a
       // full-screen version, where the app gets the whole display.
       const wide = matchMedia("(min-width: 821px) and (min-height: 521px)");
+      // Keep the whole phone on screen: shrink it when the window is short.
+      const fit = () => {
+        const scale = Math.max(0.5, Math.min(0.8, (innerHeight - 44) / 844));
+        document.documentElement.style.setProperty("--phone", scale);
+      };
+      addEventListener("resize", fit);
+      fit();
+
       const start = (app) => {
         const card = document.getElementById(`${app}-demo`);
         const frame = document.createElement("iframe");
@@ -298,7 +307,7 @@
         frame.title = `${app === "crew" ? "Crew" : "Patient"} app demo`;
         card.querySelector(".screen").replaceChildren(frame);
         card.querySelector(".again").hidden = false;
-        card.scrollIntoView({ block: "start" });
+        frame.parentElement.scrollIntoView({ block: "center" });
         frame.focus({ preventScroll: true });
       };
       for (const link of document.querySelectorAll("[data-app]")) {
@@ -348,9 +357,8 @@
       }
 
       // Main road. The ambulance is `position: sticky`, so the browser's own
-      // scrolling holds it in place. Steering (sideways and turning) is a CSS
-      // animation tied to the scroll, which also runs off the main thread.
-      // Moving it from a scroll event instead makes it jitter on phones.
+      // scrolling holds it on screen without jitter. On top of that it drags
+      // behind: each frame it covers part of the distance still left to go.
       {
         const journey = document.querySelector(".journey");
         const [tar, line] = journey.querySelectorAll(".road path");
@@ -358,16 +366,48 @@
         const van = journey.querySelector(".van");
         const steer = journey.querySelector(".steer");
         const stops = [...journey.querySelectorAll(".stop")];
-        const native = CSS.supports("animation-timeline: view()");
-        const sheet = document.head.appendChild(document.createElement("style"));
+        // Covers 1/DRAG of the gap every 60th of a second. Higher is looser.
+        const DRAG = 5;
         const STEPS = 60;
         let frames = [];
 
-        const follow = () => {
-          const t = (van.offsetTop / (lane.offsetHeight - van.offsetHeight)) * STEPS;
-          const i = Math.max(0, Math.min(STEPS - 1, Math.floor(t)));
+        let at; // the dragged position on the road, in px from the top
+        let lag = 0; // how far behind it is drawn: the drag, smoothed again
+        let last = 0;
+        let running = false;
+
+        const step = (now) => {
+          const target = van.getBoundingClientRect().top - lane.getBoundingClientRect().top;
+          const end = lane.offsetHeight - van.offsetHeight;
+          // Measured in time, not frames, so 120 Hz phones look the same.
+          const frames60 = Math.min(6, (now - last) / (1000 / 60));
+          last = now;
+          at ??= target;
+          // After a big jump, such as a menu link, start from just off screen.
+          at = Math.min(target + innerHeight, Math.max(target - innerHeight, at));
+          const share = still.matches ? 1 : 1 - (1 - 1 / DRAG) ** frames60;
+          at += (target - at) * share;
+          // Scrolling reaches the page in uneven steps. Easing the lag too
+          // keeps those steps from showing up as jitter.
+          lag += (at - target - lag) * share;
+          if (Math.abs(target - at) < 0.1 && Math.abs(lag) < 0.1) {
+            at = target;
+            lag = 0;
+          }
+
+          const t = Math.min(1, Math.max(0, (target + lag) / end)) * STEPS;
+          const i = Math.min(STEPS - 1, Math.floor(t));
           const mix = (k) => frames[i][k] + (frames[i + 1][k] - frames[i][k]) * (t - i);
-          steer.style.transform = `translateX(${mix(0)}px) rotate(${mix(1)}deg)`;
+          steer.style.transform = `translate3d(${mix(0)}px, ${lag}px, 0) rotate(${mix(1)}deg)`;
+
+          running = at !== target || lag !== 0;
+          if (running) requestAnimationFrame(step);
+        };
+        const wake = () => {
+          if (running) return;
+          running = true;
+          last = performance.now() - 1000 / 60;
+          requestAnimationFrame(step);
         };
 
         const draw = () => {
@@ -406,14 +446,10 @@
             }
             frames.push([line.getPointAtLength(low).x - mid, heading(line, low)]);
           }
-          if (native) {
-            sheet.textContent = `@keyframes steer{${frames
-              .map(([x, turn], i) => `${(i * 100) / STEPS}%{transform:translateX(${x.toFixed(2)}px) rotate(${turn.toFixed(2)}deg)}`)
-              .join("")}}`;
-          } else follow();
+          wake();
         };
         new ResizeObserver(draw).observe(journey);
-        if (!native) addEventListener("scroll", () => requestAnimationFrame(follow), { passive: true });
+        addEventListener("scroll", wake, { passive: true });
       }
     </script>
   </body>
