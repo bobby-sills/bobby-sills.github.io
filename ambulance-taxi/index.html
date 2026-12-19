@@ -357,8 +357,9 @@
       }
 
       // Main road. The ambulance is `position: sticky`, so the browser's own
-      // scrolling holds it on screen without jitter. On top of that it drags
-      // behind: each frame it covers part of the distance still left to go.
+      // scrolling holds it in place. Steering (sideways and turning) is a CSS
+      // animation tied to the scroll, which also runs off the main thread.
+      // Moving it from a scroll event instead makes it jitter on phones.
       {
         const journey = document.querySelector(".journey");
         const [tar, line] = journey.querySelectorAll(".road path");
@@ -366,48 +367,16 @@
         const van = journey.querySelector(".van");
         const steer = journey.querySelector(".steer");
         const stops = [...journey.querySelectorAll(".stop")];
-        // Covers 1/DRAG of the gap every 60th of a second. Higher is looser.
-        const DRAG = 5;
+        const native = CSS.supports("animation-timeline: view()");
+        const sheet = document.head.appendChild(document.createElement("style"));
         const STEPS = 60;
         let frames = [];
 
-        let at; // the dragged position on the road, in px from the top
-        let lag = 0; // how far behind it is drawn: the drag, smoothed again
-        let last = 0;
-        let running = false;
-
-        const step = (now) => {
-          const target = van.getBoundingClientRect().top - lane.getBoundingClientRect().top;
-          const end = lane.offsetHeight - van.offsetHeight;
-          // Measured in time, not frames, so 120 Hz phones look the same.
-          const frames60 = Math.min(6, (now - last) / (1000 / 60));
-          last = now;
-          at ??= target;
-          // After a big jump, such as a menu link, start from just off screen.
-          at = Math.min(target + innerHeight, Math.max(target - innerHeight, at));
-          const share = still.matches ? 1 : 1 - (1 - 1 / DRAG) ** frames60;
-          at += (target - at) * share;
-          // Scrolling reaches the page in uneven steps. Easing the lag too
-          // keeps those steps from showing up as jitter.
-          lag += (at - target - lag) * share;
-          if (Math.abs(target - at) < 0.1 && Math.abs(lag) < 0.1) {
-            at = target;
-            lag = 0;
-          }
-
-          const t = Math.min(1, Math.max(0, (target + lag) / end)) * STEPS;
-          const i = Math.min(STEPS - 1, Math.floor(t));
+        const follow = () => {
+          const t = (van.offsetTop / (lane.offsetHeight - van.offsetHeight)) * STEPS;
+          const i = Math.max(0, Math.min(STEPS - 1, Math.floor(t)));
           const mix = (k) => frames[i][k] + (frames[i + 1][k] - frames[i][k]) * (t - i);
-          steer.style.transform = `translate3d(${mix(0)}px, ${lag}px, 0) rotate(${mix(1)}deg)`;
-
-          running = at !== target || lag !== 0;
-          if (running) requestAnimationFrame(step);
-        };
-        const wake = () => {
-          if (running) return;
-          running = true;
-          last = performance.now() - 1000 / 60;
-          requestAnimationFrame(step);
+          steer.style.transform = `translateX(${mix(0)}px) rotate(${mix(1)}deg)`;
         };
 
         const draw = () => {
@@ -446,10 +415,14 @@
             }
             frames.push([line.getPointAtLength(low).x - mid, heading(line, low)]);
           }
-          wake();
+          if (native) {
+            sheet.textContent = `@keyframes steer{${frames
+              .map(([x, turn], i) => `${(i * 100) / STEPS}%{transform:translateX(${x.toFixed(2)}px) rotate(${turn.toFixed(2)}deg)}`)
+              .join("")}}`;
+          } else follow();
         };
         new ResizeObserver(draw).observe(journey);
-        addEventListener("scroll", wake, { passive: true });
+        if (!native) addEventListener("scroll", () => requestAnimationFrame(follow), { passive: true });
       }
     </script>
   </body>

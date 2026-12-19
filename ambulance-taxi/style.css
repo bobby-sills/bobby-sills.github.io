@@ -103,12 +103,18 @@ img { display: block; height: auto; }
 .road .line { stroke: var(--blue); stroke-width: 7px; }
 /* The ambulance sticks at a fixed height while the road scrolls under it.
    svh, not vh or dvh: it stays put when a phone's address bar slides away. */
-.lane { --tall: 65px; --hold: 48vh; position: absolute; z-index: 0; top: 0; left: 50%; width: 0; pointer-events: none; }
+.lane { --tall: 65px; --hold: 48vh; position: absolute; z-index: 0; top: 0; left: 50%; width: 0; pointer-events: none; view-timeline: --lane block; }
 @supports (height: 1svh) { .lane { --hold: 48svh; } }
 .van { position: sticky; top: var(--hold); width: 0; height: var(--tall); will-change: transform; }
 .steer { position: relative; width: 80px; height: var(--tall); margin-left: -40px; will-change: transform; }
 .steer::before { content: ""; position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px; border-radius: 50%; background: rgb(215 38 43 / 0.16); }
 .steer svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+@supports (animation-timeline: view()) {
+  /* Shrink the timeline's window to the ambulance itself, so 0% and 100% are
+     the two ends of its drive. */
+  .lane { view-timeline-inset: var(--hold) calc(100% - var(--hold) - var(--tall)); }
+  .steer { animation: steer linear both; animation-timeline: --lane; animation-range: contain; }
+}
 .road-end { position: absolute; left: 50%; bottom: 48px; width: 56px; height: 56px; margin-left: -28px; border: 4px solid #fff; border-radius: 15px; background: var(--red); color: #fff; font-weight: 800; font-size: 25px; line-height: 47px; text-align: center; }
 .stop { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 260px; align-items: center; padding-block: 56px; }
 .stop .shot { width: 262px; justify-self: end; }
