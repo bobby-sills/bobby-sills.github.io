@@ -25,8 +25,8 @@
       </a>
       <nav aria-label="Page">
         <a class="wide-only" href="#help">How it could help</a>
-        <a class="wide-only" href="#need">The need</a>
         <a href="#demo">Try the apps</a>
+        <a class="wide-only" href="#need">The need</a>
       </nav>
     </header>
 
@@ -40,10 +40,6 @@
             shares their location with an ambulance team. While they wait, they
             can see how far away the ambulance is and follow first-aid steps.
           </p>
-          <div class="choices">
-            <a class="button" data-app="patient" href="patient.html">Try the patient app</a>
-            <a class="button crew" data-app="crew" href="crew.html">Try the crew app</a>
-          </div>
         </div>
         <div class="hero-map">
           <svg viewBox="0 0 720 660" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
@@ -115,6 +111,53 @@
             </div>
           </article>
           <span class="road-end" aria-hidden="true">H</span>
+        </div>
+      </section>
+
+      <section class="demo" id="demo">
+        <div class="wrap">
+          <h2>Try both apps</h2>
+          <p class="intro">There are two apps: one for the person who needs help, and one for the ambulance crew. Both run here on made-up data, and nothing you tap contacts an ambulance or a hospital.</p>
+          <div class="demos">
+            <article class="try" id="patient-demo">
+              <div class="try-head">
+                <h3>Patient app</h3>
+                <p>For anyone who needs an ambulance.</p>
+              </div>
+              <div class="screen">
+                <img src="images/patient-home.webp" width="600" height="1298" loading="lazy" alt="" />
+                <a class="button" data-app="patient" href="patient.html">Start the patient app</a>
+              </div>
+              <div class="try-text">
+                <button class="again" type="button" hidden>Start over</button>
+                <ol>
+                  <li>Tap “Skip for now”, then “Request ambulance”.</li>
+                  <li>Answer what you can and send it.</li>
+                  <li>Watch the ambulance come. The rest of the trip plays by itself, and waits for you if you open the first-aid steps.</li>
+                </ol>
+                <p>To see it in Lao, tap <span lang="lo">ລາວ</span> on the first screen.</p>
+              </div>
+            </article>
+            <article class="try" id="crew-demo">
+              <div class="try-head">
+                <h3>Crew app</h3>
+                <p>For the ambulance team that answers the request.</p>
+              </div>
+              <div class="screen">
+                <img src="images/crew-request.webp" width="600" height="1298" loading="lazy" alt="" />
+                <a class="button crew" data-app="crew" href="crew.html">Start the crew app</a>
+              </div>
+              <div class="try-text">
+                <button class="again" type="button" hidden>Start over</button>
+                <ol>
+                  <li>Wait a few seconds for a call to come in, then accept it.</li>
+                  <li>Tap “Arrived at scene” when you reach the patients.</li>
+                  <li>Set each patient’s condition, choose a hospital and hand over.</li>
+                </ol>
+                <p>To see it in Lao, tap <span lang="lo">ລາວ</span> on the first screen.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -190,53 +233,6 @@
               and signal can fail. Calling by phone has to keep working, so the
               app shows the emergency number on its first screen.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="demo" id="demo">
-        <div class="wrap">
-          <h2>Try both apps</h2>
-          <p class="intro">There are two apps: one for the person who needs help, and one for the ambulance crew. Both run here on made-up data, and nothing you tap contacts an ambulance or a hospital.</p>
-          <div class="demos">
-            <article class="try" id="patient-demo">
-              <div class="try-head">
-                <h3>Patient app</h3>
-                <p>For anyone who needs an ambulance.</p>
-              </div>
-              <div class="screen">
-                <img src="images/patient-home.webp" width="600" height="1298" loading="lazy" alt="" />
-                <a class="button" data-app="patient" href="patient.html">Start the patient app</a>
-              </div>
-              <div class="try-text">
-                <button class="again" type="button" hidden>Start over</button>
-                <ol>
-                  <li>Tap “Skip for now”, then “Request ambulance”.</li>
-                  <li>Answer what you can and send it.</li>
-                  <li>Watch the ambulance come. The rest of the trip plays by itself, and waits for you if you open the first-aid steps.</li>
-                </ol>
-                <p>To see it in Lao, tap <span lang="lo">ລາວ</span> on the first screen.</p>
-              </div>
-            </article>
-            <article class="try" id="crew-demo">
-              <div class="try-head">
-                <h3>Crew app</h3>
-                <p>For the ambulance team that answers the request.</p>
-              </div>
-              <div class="screen">
-                <img src="images/crew-request.webp" width="600" height="1298" loading="lazy" alt="" />
-                <a class="button crew" data-app="crew" href="crew.html">Start the crew app</a>
-              </div>
-              <div class="try-text">
-                <button class="again" type="button" hidden>Start over</button>
-                <ol>
-                  <li>Wait a few seconds for a call to come in, then accept it.</li>
-                  <li>Tap “Arrived at scene” when you reach the patients.</li>
-                  <li>Set each patient’s condition, choose a hospital and hand over.</li>
-                </ol>
-                <p>To see it in Lao, tap <span lang="lo">ລາວ</span> on the first screen.</p>
-              </div>
-            </article>
           </div>
         </div>
       </section>
