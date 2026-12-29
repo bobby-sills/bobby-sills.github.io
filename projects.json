@@ -22,16 +22,20 @@
     "description": "a language learning app for the lao language. uses spaced repeition with lessons and exercise to get you reading in lao."
   },
   {
-    "name": "nixos/neovim config",
-    "image": "nixos-config.jpg",
-    "alt": "Hyprland desktop running the config, with waybar and fastfetch",
+    "name": "black hole simulation",
+    "image": "black-hole.jpg",
+    "alt": "Light rays bending around a black hole in the simulation",
     "links": [
       {
+        "text": "website",
+        "href": "https://bobbysills.dev/p5js-black-hole-simulation/"
+      },
+      {
         "text": "github",
-        "href": "https://github.com/bobby-sills/nixos-config"
+        "href": "https://github.com/bobby-sills/p5js-black-hole-simulation"
       }
     ],
-    "description": "my custom built nixos configuration. it uses a minimal hyprland setup with gruvbox theming, and a neovim configuration with lsps, autocomplete, and fuzzy finding."
+    "description": "a realistic physics simulation of a black hole built with p5js. you can adjust the variables to understand how the light travels."
   },
   {
     "name": "ti-nspire games",
@@ -48,39 +52,6 @@
       }
     ],
     "description": "ten games for the ti-nspire cx ii, written in ti-nspire lua. snake, chess, wordle, klondike and more."
-  },
-  {
-    "name": "apple dictionaries to stardict",
-    "image": "apple-dictionaries.jpg",
-    "alt": "The macOS Dictionary app icon",
-    "links": [
-      {
-        "text": "github",
-        "href": "https://github.com/bobby-sills/apple-dictionaries-to-stardict"
-      }
-    ],
-    "description": "it turns out all the dictionaries on macos are completely unencrypted. this tool converts all of apple's special proprietary dictionary files into the open stardict standard for reading on ereaders, giving you access to world class dictionaries that are already on your computer."
-  },
-  {
-    "name": "claude mcps",
-    "image": "claude-mcps.jpg",
-    "alt": "The Claude app icon linked to the Garmin, ManageBac and StayFree icons",
-    "links": [
-      {
-        "text": "managebac-mcp",
-        "href": "https://github.com/bobby-sills/managebac-mcp"
-      },
-      {
-        "text": "stayfree-mcp",
-        "href": "https://github.com/bobby-sills/stayfree-mcp"
-      },
-      {
-        "text": "garmin-mcp",
-        "href": "https://github.com/rohankmr414/garmin-mcp"
-      }
-    ],
-    "description": "claude mcps for garmin, managebac, and stayfree so that you can ask claude about your health, tasks, and screentime. they need cloudflare workers to be created in order to host the mcp.",
-    "image_link": false
   },
   {
     "name": "danger-write",
@@ -137,19 +108,48 @@
     "description": "a meditation timer that uses your camera to notice when your attention drifts. if your eyes open or your posture slumps, a soft tone and a quiet spoken line bring you back. everything runs on your device and no video ever leaves it."
   },
   {
-    "name": "black hole simulation",
-    "image": "black-hole.jpg",
-    "alt": "Light rays bending around a black hole in the simulation",
+    "name": "nixos/neovim config",
+    "image": "nixos-config.jpg",
+    "alt": "Hyprland desktop running the config, with waybar and fastfetch",
     "links": [
       {
-        "text": "website",
-        "href": "https://bobbysills.dev/p5js-black-hole-simulation/"
-      },
-      {
         "text": "github",
-        "href": "https://github.com/bobby-sills/p5js-black-hole-simulation"
+        "href": "https://github.com/bobby-sills/nixos-config"
       }
     ],
-    "description": "a realistic physics simulation of a black hole built with p5js. you can adjust the variables to understand how the light travels."
+    "description": "my custom built nixos configuration. it uses a minimal hyprland setup with gruvbox theming, and a neovim configuration with lsps, autocomplete, and fuzzy finding."
+  },
+  {
+    "name": "apple dictionaries to stardict",
+    "image": "apple-dictionaries.jpg",
+    "alt": "The macOS Dictionary app icon",
+    "links": [
+      {
+        "text": "github",
+        "href": "https://github.com/bobby-sills/apple-dictionaries-to-stardict"
+      }
+    ],
+    "description": "it turns out all the dictionaries on macos are completely unencrypted. this tool converts all of apple's special proprietary dictionary files into the open stardict standard for reading on ereaders, giving you access to world class dictionaries that are already on your computer."
+  },
+  {
+    "name": "claude mcps",
+    "image": "claude-mcps.jpg",
+    "alt": "The Claude app icon linked to the Garmin, ManageBac and StayFree icons",
+    "links": [
+      {
+        "text": "managebac-mcp",
+        "href": "https://github.com/bobby-sills/managebac-mcp"
+      },
+      {
+        "text": "stayfree-mcp",
+        "href": "https://github.com/bobby-sills/stayfree-mcp"
+      },
+      {
+        "text": "garmin-mcp",
+        "href": "https://github.com/rohankmr414/garmin-mcp"
+      }
+    ],
+    "description": "claude mcps for garmin, managebac, and stayfree so that you can ask claude about your health, tasks, and screentime. they need cloudflare workers to be created in order to host the mcp.",
+    "image_link": false
   }
 ]
